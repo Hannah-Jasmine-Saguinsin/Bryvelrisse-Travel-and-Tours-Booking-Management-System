@@ -1,0 +1,736 @@
+/* style.css - global styles used by every page */
+
+/* ---------- Fonts (stored in assets/fonts so the site works offline) ---------- */
+
+/* The "Variable" files contain every weight (light to extra bold) in one file. */
+@font-face {
+    font-family: Caveat;
+    src: url('../fonts/Caveat/Caveat-Variable.ttf') format('truetype');
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Montserrat;
+    src: url('../fonts/Montserrat/Montserrat-Variable.ttf') format('truetype');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: PlayfairDisplay;
+    src: url('../fonts/PlayfairDisplay/PlayfairDisplay-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-display: swap;
+}
+
+/* Some pages write the name with a space, so register that spelling too */
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../fonts/PlayfairDisplay/PlayfairDisplay-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-display: swap;
+}
+
+:root {
+    /*For Website Colors*/
+    --white: #ffffff;
+    --dark: #1e4f6b;
+    /*Darkest We can Go on Backgrounds*/
+    --accent: #4fb8e0;
+    /*Like navbar background*/
+    --primary-color: #306f91;
+    /*Logo Color*/
+    --primary-light: #afc3dc;
+    /*Light Colored Backgrounds*/
+    --primary-dark: #11263b;
+    /*Color for those Background is lighter*/
+    --secondary-light-dark: #356b86;
+    /*Lighter Version(For Soft Look)*/
+    --secondary-light: #8a96b0;
+    /*Light Gray. Decorative only: too faint for body text, use --muted*/
+    --secondary-dark: #234e63;
+    /*Darker version of primary color*/
+    --soft-blue: #dceaf1;
+    /*(For Soft Look)*/
+    --surface: #f8f6f1;
+    /*Warm paper background*/
+    --surface-strong: #f0ede5;
+    /*Deeper paper, for bands that sit next to white*/
+    --surface-line: #dcd8cc;
+    /*Hairline on paper and white*/
+    --gold: #F0B13D;
+    /* The one accent: primary actions and small highlights only*/
+    --gold-dark: #d9973a;
+    /*For Buttons Hover*/
+    --site-section-padding: clamp(56px, 9vw, 104px) 24px;
+    --site-content-width: 1100px;
+    --site-grid-gap: 28px;
+    --site-card-padding: 36px 28px;
+    /*Art direction: warm archipelago. Sand and rattan surfaces, brand navy as ink, gold on booking actions,
+     photos in rounded frames whose inner corner = outer corner minus the frame padding.*/
+    --ink: var(--primary-dark);
+    --muted: #52616f;
+    /*Body-copy grey that passes contrast on paper and white*/
+    --line: var(--surface-line);
+    --radius-card: 12px;
+    --radius-field: 8px;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+    --sand: #FAF7F2;
+    --rattan: #F1ECE3;
+    --shell: #FFFDF9;
+    /*Lightest surface: cards and controls that sit on rattan*/
+    --drift: #6B665E;
+    /*Driftwood: secondary text*/
+    --ease-warm: cubic-bezier(0.22, 1, 0.36, 1);
+    --frame: 8px;
+    /*Padding of a photo frame*/
+    --r-frame: 32px;
+    /*Outer corner of a framed block*/
+    --r-inner: 24px;
+    /*= --r-frame minus --frame*/
+    --home-max: 1180px;
+    --home-y: clamp(72px, 10vw, 128px);
+    --float: 0 24px 48px -12px rgba(26, 25, 23, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    --lift: 0 1px 3px rgba(26, 25, 23, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    /*Fine paper grain, tiled. Used on rattan surfaces only.*/
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .09 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: Montserrat, sans-serif;
+    font-size: 1rem;
+    color: var(--primary-dark);
+    background: var(--sand);
+    overflow-x: hidden;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    text-wrap: balance;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--primary-dark);
+}
+
+/* Zero-specificity focus ring so any page rule can still override it */
+:where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+:where(.site-footer, .hero-section, .testimonials-slider, .cta-section, .seg--services, .support-section, .hero-contact) :where(a, button, summary, [tabindex]):focus-visible {
+    outline-color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/*FOOTER: a framed ink block resting on the sand, like the guestbook and closing photo on the home page*/
+.site-footer {
+    margin: clamp(48px, 7vw, 88px) 12px 12px;
+    border-radius: var(--r-frame);
+    background: var(--primary-dark);
+    color: rgba(255,255,255,0.7);
+    overflow: hidden;
+}
+
+.cta-section ~ .site-footer,
+main:has(> .cta-section) ~ .site-footer {
+    margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+    .site-footer {
+        margin-left: 8px;
+        margin-right: 8px;
+        margin-bottom: 8px;
+        border-radius: 24px;
+    }
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 48px;
+    padding: 72px 6vw 56px;
+    max-width: 1280px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.4fr) repeat(2, minmax(140px, 1fr));
+    gap: 32px;
+    align-items: start;
+}
+
+/* Brand col */
+.footer-brand,
+.footer-col,
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.footer-logo {
+    font-family: PlayfairDisplay, serif;
+    font-weight: 900;
+    font-size: 1.35rem;
+    color: var(--white);
+    line-height: 1.2;
+    display: block;
+    margin-bottom: 14px;
+}
+
+.footer-logo span {
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-weight: 700;
+    font-family: Montserrat, sans-serif;
+    letter-spacing: 0.05em;
+}
+
+.footer-tagline {
+    font-size: 0.83rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.7);
+    max-width: 260px;
+    margin-bottom: 22px;
+}
+
+.footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-socials a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.footer-socials a:hover {
+    background: var(--gold);
+    color: var(--primary-dark);
+}
+
+/* Col headings */
+.footer-col h4,
+.footer-contact h4 {
+    font-family: Montserrat, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-col ul li a {
+    font-size: 0.83rem;
+    color: rgba(255,255,255,0.75);
+    transition: color 0.2s var(--ease-out);
+    display: inline-block;
+}
+
+.footer-col ul li a:hover {
+    color: var(--gold);
+}
+
+.footer-contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.footer-contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: rgba(255,255,255,0.68);
+}
+
+.footer-contact-list i {
+    color: var(--gold);
+    font-size: 0.95rem;
+    width: 16px;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+}
+
+.footer-contact-list a {
+    font-size: 0.83rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.68);
+    transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.footer-contact-list a:hover {
+    color: var(--gold);
+}
+
+/* Bottom bar */
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 20px 6vw;
+    max-width: 1280px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.6);
+}
+
+/*Footer Responsive*/
+
+/* Tablet */
+@media (max-width: 900px) {
+    .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+    }
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+    }
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .footer-inner {
+        grid-template-columns: 1fr;
+        padding: 56px 5vw 40px;
+    }
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .footer-brand,
+    .footer-col,
+    .footer-contact {
+        align-items: center;
+        text-align: center;
+    }
+    .footer-tagline {
+        max-width: 100%;
+    }
+    .footer-col ul,
+    .footer-contact-list {
+        align-items: center;
+    }
+    .footer-contact-list li {
+        justify-content: center;
+        text-align: center;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+#back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 1.5rem;
+    z-index: 9999;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: var(--primary-dark);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.35);
+    color: #fff;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease;
+}
+
+#back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+#back-to-top:hover {
+    background: var(--primary-color);
+}
+
+#back-to-top:active {
+    transform: translateY(2px);
+}
+
+/* =====================================================================
+ Shared components (these were copy-pasted in home.css, about.css and contact.css)
+ ===================================================================== */
+
+/* Handwritten line above a heading */
+.eyebrow {
+    display: block;
+    font-family: Caveat, cursive;
+    font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+    line-height: 1.1;
+    color: var(--primary-color);
+    margin-bottom: 4px;
+}
+
+/* Section header: an eyebrow, a heading and a line of text, set left. No rule. */
+.section-header {
+    max-width: var(--home-max);
+    margin: 0 auto clamp(28px, 4vw, 44px);
+    text-align: left;
+}
+
+.section-header h3,
+.section-header h2 {
+    font-family: PlayfairDisplay, serif;
+    font-weight: 900;
+    font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin: 0 0 12px;
+}
+
+.section-subtitle {
+    font-family: Montserrat, sans-serif;
+    font-size: 1rem;
+    color: var(--drift);
+    margin: 0;
+    line-height: 1.7;
+    max-width: 58ch;
+}
+
+/* Interior page hero: one photograph in a rounded frame, words set low and left (same as the home hero) */
+.page-hero {
+    position: relative;
+    margin: 12px;
+    min-height: clamp(320px, 46vh, 480px);
+    padding: clamp(28px, 5vw, 64px);
+    border-radius: var(--r-frame);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    text-align: left;
+    background-color: var(--ink);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: var(--white);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.page-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(200deg, rgba(17, 38, 59, 0.1) 0%, rgba(17, 38, 59, 0.45) 48%, rgba(17, 38, 59, 0.86) 100%);
+}
+
+.page-hero__eyebrow {
+    font-family: Caveat, cursive;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    line-height: 1.1;
+    color: var(--gold);
+    margin: 0 0 0.3em;
+}
+
+.page-hero h1 {
+    font-family: PlayfairDisplay, serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    max-width: 16ch;
+    margin: 0 0 0.3em;
+}
+
+.page-hero p {
+    max-width: 36rem;
+    margin: 0;
+    font-size: clamp(1rem, 1.4vw, 1.1rem);
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+@media (max-width: 768px) {
+    .page-hero {
+        margin: 8px;
+        border-radius: 24px;
+    }
+}
+
+/* Value row: icon in a rattan disc, text beside it. Reads as a list, not a wall of cards. */
+.value-card {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: 20px;
+    align-content: start;
+    padding: 0;
+    text-align: left;
+}
+
+.value-card__icon {
+    grid-row: 1 / span 2;
+    width: 56px;
+    height: 56px;
+    font-size: 1.4rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--rattan);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.value-card__icon--image img {
+    display: block;
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.value-card h4 {
+    font-family: PlayfairDisplay, serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 4px 0 6px;
+}
+
+.value-card p {
+    font-family: Montserrat, sans-serif;
+    font-size: 0.98rem;
+    color: var(--drift);
+    line-height: 1.7;
+    margin: 0;
+    max-width: 46ch;
+}
+
+/* Buttons: gold pill for the action, outlined pill beside it, underlined link for the quiet option */
+.btn-warm,
+.btn-warm-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 52px;
+    padding: 0 28px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    font-family: Montserrat, sans-serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.4s var(--ease-warm), color 0.4s var(--ease-warm), border-color 0.4s var(--ease-warm), transform 0.25s var(--ease-warm);
+}
+
+.btn-warm {
+    background: var(--gold);
+    color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-warm:hover {
+    background: var(--gold-dark);
+}
+
+.btn-warm-outline {
+    background: transparent;
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.btn-warm-outline:hover {
+    background: var(--ink);
+    color: var(--white);
+}
+
+.btn-warm:active,
+.btn-warm-outline:active {
+    transform: scale(0.98);
+}
+
+.btn-warm:disabled,
+.btn-warm[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.link-warm {
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: color 0.3s var(--ease-warm);
+}
+
+.link-warm:hover {
+    color: var(--ink);
+}
+
+/* Framed photograph: the print sits on a rattan mount, caption written on the mount */
+.photo-frame {
+    margin: 0;
+    padding: var(--frame);
+    border-radius: var(--r-frame);
+    background: var(--rattan) var(--grain);
+}
+
+.photo-frame__clip {
+    border-radius: var(--r-inner);
+    overflow: hidden;
+    background: #e4ddd0;
+}
+
+.photo-frame__clip img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease-warm);
+}
+
+.photo-frame:hover .photo-frame__clip img {
+    transform: scale(1.03);
+}
+
+.photo-frame figcaption {
+    padding: 10px 14px 6px;
+    font-family: Caveat, cursive;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    color: var(--ink);
+}
+
+/* Shell card on sand: the default container for forms and grouped content */
+.card-warm {
+    padding: clamp(22px, 3.5vw, 36px);
+    border-radius: var(--r-inner);
+    background: var(--shell);
+    box-shadow: var(--lift);
+}
+
+/* Warm form fields: rattan wells that brighten when focused */
+.field-warm {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 1.5px solid transparent;
+    border-radius: 16px;
+    background: var(--rattan);
+    color: var(--ink);
+    font-family: Montserrat, sans-serif;
+    font-size: 1rem;
+    transition: background-color 0.3s var(--ease-warm), border-color 0.3s var(--ease-warm);
+}
+
+.field-warm:hover {
+    background: #ebe5da;
+}
+
+.field-warm:focus {
+    outline: none;
+    background: var(--shell);
+    border-color: var(--primary-color);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Hides text on screen but keeps it for screen readers (for example, a label for a search box) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}

@@ -1,0 +1,167 @@
+/* About page. Warm archipelago direction (tokens and shared parts in style.css):
+ framed photo hero, an intro beside a framed print, values on sand, services in a framed ink block. */
+.seg {
+    padding: var(--home-y) 24px;
+    font-family: Montserrat, sans-serif;
+}
+
+/* ── Introduction ── */
+.intro__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(28px, 6vw, 80px);
+    max-width: var(--home-max);
+    margin: 0 auto;
+    align-items: center;
+}
+
+.intro__card h2 {
+    font-family: PlayfairDisplay, serif;
+    font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin: 0 0 18px;
+}
+
+.intro__card p {
+    font-size: 1.02rem;
+    color: var(--ink);
+    line-height: 1.75;
+    max-width: 60ch;
+    margin: 0 0 16px;
+}
+
+.intro__card p + p {
+    color: var(--drift);
+}
+
+.intro__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    margin-top: 30px;
+}
+
+.intro__photo .photo-frame__clip {
+    aspect-ratio: 4 / 5;
+}
+
+/* ── Mission / Vision / Goals ── */
+.seg--svm {
+    padding-top: 0;
+}
+
+.values-grid--about {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px);
+    max-width: var(--home-max);
+    margin: 0 auto;
+}
+
+/* ── Services: a numbered list in a framed ink block ── */
+.seg--services {
+    margin: 0 12px;
+    padding: clamp(56px, 8vw, 104px) clamp(20px, 5vw, 64px);
+    border-radius: var(--r-frame);
+    background: var(--ink);
+}
+
+.seg--services .eyebrow {
+    color: var(--gold);
+}
+
+.seg--services .section-header h2 {
+    color: var(--white);
+}
+
+.seg--services .section-subtitle {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.services-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: var(--home-max);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.service-card {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    column-gap: 12px;
+    align-content: start;
+    padding: 24px 26px 26px;
+    border-radius: var(--r-inner);
+    background: rgba(255, 255, 255, 0.06);
+    text-align: left;
+    transition: background-color 0.4s var(--ease-warm);
+}
+
+.service-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.service-card__num {
+    grid-row: 1 / span 2;
+    font-family: Caveat, cursive;
+    font-size: 1.7rem;
+    line-height: 1;
+    color: var(--gold);
+}
+
+.service-card h3 {
+    font-family: PlayfairDisplay, serif;
+    font-size: 1.25rem;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin: 0 0 6px;
+}
+
+.service-card p {
+    font-size: 0.94rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.7;
+    max-width: 52ch;
+    margin: 0;
+}
+
+/* ── Media queries ── */
+@media (max-width: 900px) {
+    .intro__layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .intro__photo .photo-frame__clip {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+@media (max-width: 768px) {
+    .values-grid--about,
+    .services-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .seg--services {
+        margin: 0 8px;
+        border-radius: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .intro__actions .btn-warm {
+        width: 100%;
+    }
+}
+
+/* About page header photo */
+.page-hero {
+    background-image: url("../images/about-hero.jpg");
+}

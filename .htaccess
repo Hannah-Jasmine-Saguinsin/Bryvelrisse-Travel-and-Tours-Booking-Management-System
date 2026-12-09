@@ -1,0 +1,40 @@
+# Never list folder contents.
+Options -Indexes
+
+# Backups, database dumps, notes and patch files are for developers only. Served as plain text they would
+# reveal source code and the database login, so the web server refuses them.
+<FilesMatch "(?i)\.(bak|removed|sql|md|json|log|ini|sh|ps1)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# The online settings file (back-end/config.php) holds the database password: never serve it.
+<FilesMatch "^config(\.sample)?\.php$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    # Stops other sites from showing these pages inside an invisible frame (clickjacking).
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # HTTPS: remove the # from the next two lines once your host has given the site an SSL certificate,
+    # so every visitor is moved to the secure https:// address.
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # The pages moved into the pages/ folder. Old links like about.php are sent to pages/about.php.
+    # (The condition finds the website's folder in the address, so this works in any folder.)
+    RewriteCond %{REQUEST_URI} ^(.*/)(about|account|booking|contact|destinations|forgot-password|login|privacy|reset-password|terms)\.php$
+    RewriteRule ^[a-z-]+\.php$ %1pages/%2.php [L,R=301]
+</IfModule>

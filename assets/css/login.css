@@ -1,0 +1,1233 @@
+/* login.css - styles for the Sign In / Create Account page (login.php) */
+
+/* Fonts (stored in assets/fonts). This page does not load style.css, so it needs its own copy. */
+@font-face {
+    font-family: Montserrat;
+    src: url("../fonts/Montserrat/Montserrat-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: PlayfairDisplay;
+    src: url("../fonts/PlayfairDisplay/PlayfairDisplay-ExtraBold.ttf") format("truetype");
+    font-weight: 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Playfair Display";
+    src: url("../fonts/PlayfairDisplay/PlayfairDisplay-ExtraBold.ttf") format("truetype");
+    font-weight: 800;
+    font-display: swap;
+}
+
+:root {
+    --navy: #11263b;
+    --dark: #1e4f6b;
+    --mid: #306f91;
+    --sky: #4fb8e0;
+    --gold: #F0B13D;
+    --white: #fff;
+    --offwhite: #f8f6f1;
+    --muted: #356b86;
+    --error: #e05a4f;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --sand: #FAF7F2;
+    --rattan: #F1ECE3;
+    --shell: #FFFDF9;
+    --drift: #6B665E;
+    --ease-warm: cubic-bezier(0.22, 1, 0.36, 1);
+    --lift: 0 1px 3px rgba(26, 25, 23, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    color: var(--navy);
+    background: var(--navy);
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    overflow: hidden;
+}
+
+/* ── Left Panel ── */
+.left-panel {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(1.5rem, 4vh, 3rem);
+    overflow: hidden;
+    height: 100%;
+}
+
+.left-panel__bg {
+    position: absolute;
+    inset: 0;
+    /* Dusk sky. The whole scene is a flat screen-print: five solid colours, no gradients, no glow. */
+    background: var(--dark);
+}
+
+/* ── Tropical scene: sun on the horizon, three bands of sea, two palms ── */
+.stars,
+.particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.stars {
+    z-index: 1;
+}
+
+/* A few early stars, in the upper sky only. They fade; they do not pulse in size. */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--offwhite);
+    border-radius: 50%;
+    animation: twinkle ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%,
+    100% {
+        opacity: .15;
+    }
+    50% {
+        opacity: .9;
+    }
+}
+
+/* The sun sits on the horizon; the sea bands cover its lower half */
+.sun {
+    position: absolute;
+    z-index: 2;
+    right: 12%;
+    top: calc(40% - 13vh);
+    width: 22vh;
+    height: 22vh;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
+.plane-anim {
+    position: absolute;
+    z-index: 3;
+    top: 15%;
+    left: -80px;
+    font-size: 1.6rem;
+    color: var(--offwhite);
+    animation: flyAcross 26s linear infinite;
+}
+
+@keyframes flyAcross {
+    0% {
+        left: -80px;
+        top: 15%;
+        opacity: 0;
+    }
+    5% {
+        opacity: .85;
+    }
+    95% {
+        opacity: .85;
+    }
+    100% {
+        left: calc(100% + 80px);
+        top: 9%;
+        opacity: 0;
+    }
+}
+
+/* Each band is a solid block of colour with a scalloped top edge that drifts sideways.
+ The edge is one 120px tile, moved exactly one tile per loop so the seam never shows. */
+.wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.wave::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -14px;
+    width: calc(100% + 120px);
+    height: 15px;
+    background-repeat: repeat-x;
+    background-size: 120px 15px;
+    animation: drift linear infinite;
+}
+
+@keyframes drift {
+    to {
+        transform: translateX(-120px);
+    }
+}
+
+.wave--back {
+    z-index: 4;
+    top: 40%;
+    background: var(--mid);
+}
+
+.wave--back::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 15' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q30 -3 60 7 T120 7 V15 H0 Z' fill='%23306f91'/%3E%3C/svg%3E");
+    animation-duration: 16s;
+}
+
+.wave--mid {
+    z-index: 6;
+    top: 45%;
+    background: #234e63;
+}
+
+.wave--mid::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 15' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q30 -3 60 7 T120 7 V15 H0 Z' fill='%23234e63'/%3E%3C/svg%3E");
+    animation-duration: 11s;
+    animation-direction: reverse;
+}
+
+/* The nearest band is the darkest: it is also the ground the text stands on */
+.wave--front {
+    z-index: 8;
+    top: 50%;
+    background: var(--navy);
+}
+
+.wave--front::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 15' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q30 -3 60 7 T120 7 V15 H0 Z' fill='%2311263b'/%3E%3C/svg%3E");
+    animation-duration: 8s;
+}
+
+/* Sunlight on the water: short gold strokes that fade in and slide a little */
+.particles {
+    z-index: 5;
+}
+
+.particle {
+    position: absolute;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--gold);
+    opacity: 0;
+    animation: glint ease-in-out infinite;
+}
+
+@keyframes glint {
+    0%,
+    100% {
+        opacity: 0;
+        transform: translateX(0);
+    }
+    50% {
+        opacity: .85;
+        transform: translateX(10px);
+    }
+}
+
+/* Palms: navy silhouettes rooted behind the nearest band, swaying from the base */
+.palm {
+    position: absolute;
+    z-index: 7;
+    bottom: 46%;
+    transform-origin: 50% 100%;
+    animation: sway 6s ease-in-out infinite alternate;
+}
+
+.palm svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: var(--navy);
+}
+
+.palm--a {
+    right: 3%;
+    width: 24vh;
+    height: 36vh;
+}
+
+.palm--b {
+    right: calc(3% + 15vh);
+    width: 15vh;
+    height: 23vh;
+    animation-duration: 7.5s;
+    animation-delay: -3s;
+}
+
+.palm--b svg {
+    transform: scaleX(-1);
+}
+
+@keyframes sway {
+    from {
+        transform: rotate(-1.6deg);
+    }
+    to {
+        transform: rotate(1.6deg);
+    }
+}
+
+.left-content {
+    position: relative;
+    z-index: 10;
+}
+
+.left-content__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--gold);
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.left-content__heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, min(7vh, 5.5vw), 4rem);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: -.03em;
+    margin-bottom: 1rem;
+}
+
+.left-content__heading em {
+    font-style: normal;
+    color: var(--gold);
+}
+
+.left-content__sub {
+    color: rgba(255, 255, 255, .85);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 380px;
+    margin-bottom: 1.4rem;
+}
+
+/* A plain row under a hairline, not three glass pills */
+.trust-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, .3);
+}
+
+.trust-pill {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    color: rgba(255, 255, 255, .85);
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.trust-pill i {
+    color: var(--gold);
+    font-size: .75rem;
+}
+
+/* ── Right Panel (always fits the viewport; scrolls only on very short screens) ── */
+.right-panel {
+    width: clamp(420px, 40vw, 500px);
+    flex-shrink: 0;
+    background: var(--offwhite);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2.2rem;
+    position: relative;
+    z-index: 10;
+    height: 100%;
+    overflow-y: auto;
+    border-left: 3px solid var(--gold);
+}
+
+/* Straight edge between photo and form, marked with the site's gold rule */
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    z-index: 1;
+    margin: auto 0;
+}
+
+.login-logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: .3rem;
+    animation: fadeDown .6s var(--ease) both;
+}
+
+.login-logo img {
+    height: 120px;
+    width: auto;
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-greeting {
+    text-align: center;
+    margin-bottom: .9rem;
+    animation: fadeDown .6s .1s var(--ease) both;
+}
+
+.login-greeting h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: var(--navy);
+    margin-bottom: .15rem;
+}
+
+.login-greeting p {
+    font-size: .8rem;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.auth-tabs {
+    display: flex;
+    background: #ebe7dd;
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 1rem;
+    animation: fadeDown .6s .15s var(--ease) both;
+}
+
+.auth-tab {
+    border: 0;
+    background: none;
+    font-family: inherit;
+    flex: 1;
+    text-align: center;
+    padding: .45rem 0;
+    font-size: .82rem;
+    font-weight: 800;
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 7px;
+    transition: all .28s var(--ease);
+    user-select: none;
+}
+
+.auth-tab.active {
+    background: var(--white);
+    color: var(--navy);
+    box-shadow: 0 0 0 1px #cfc9bb;
+}
+
+.form-panel {
+    display: none;
+}
+
+.form-panel.active {
+    display: block;
+    animation: panelIn .35s var(--ease) both;
+}
+
+@keyframes panelIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fields: error text is absolutely positioned so the layout never jumps */
+.field {
+    margin-bottom: 1.25rem;
+    position: relative;
+}
+
+.field label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 800;
+    color: var(--mid);
+    margin-bottom: .25rem;
+    letter-spacing: .2px;
+}
+
+.field label .req {
+    color: var(--error);
+    margin-left: 2px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-wrap>i {
+    position: absolute;
+    left: .85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: .82rem;
+    pointer-events: none;
+    transition: color .2s;
+}
+
+.input-wrap input {
+    width: 100%;
+    padding: .6rem .85rem .6rem 2.3rem;
+    border: 1.5px solid #d0e4ef;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--navy);
+    background: var(--white);
+    outline: none;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.input-wrap input::placeholder {
+    font-weight: 500;
+    color: #8a847a;
+}
+
+.input-wrap input:focus {
+    border-color: var(--sky);
+    box-shadow: 0 0 0 3px rgba(79, 184, 224, .14);
+}
+
+.input-wrap input.err {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px rgba(224, 90, 79, .1);
+}
+
+.input-wrap input.ok {
+    border-color: #3aaa6e;
+}
+
+.input-wrap:focus-within>i {
+    color: var(--mid);
+}
+
+.input-wrap input[type=password],
+.input-wrap input.has-toggle {
+    padding-right: 2.4rem;
+}
+
+.toggle-pw {
+    border: 0;
+    background: none;
+    padding: 4px;
+    position: absolute;
+    right: .85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--muted);
+    font-size: .85rem;
+    transition: color .2s;
+}
+
+.toggle-pw:hover {
+    color: var(--mid);
+}
+
+.err-msg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin-top: .12rem;
+    font-size: .68rem;
+    line-height: 1.2;
+    color: var(--error);
+    font-weight: 700;
+    display: none;
+}
+
+.err-msg.show {
+    display: block;
+}
+
+.forgot-row {
+    display: flex;
+    justify-content: flex-end;
+    margin: -.55rem 0 .7rem;
+}
+
+.forgot-row a {
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--mid);
+    transition: color .2s;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.forgot-row a:hover {
+    color: var(--dark);
+}
+
+.remember-row {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .9rem;
+}
+
+.remember-row input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--mid);
+}
+
+.remember-row label {
+    font-size: .78rem;
+    color: var(--muted);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: .72rem;
+    border: none;
+    border-radius: 10px;
+    background: var(--mid);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: .92rem;
+    font-weight: 800;
+    letter-spacing: .3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    box-shadow: 0 6px 20px rgba(48, 111, 145, .28);
+    transition: opacity .22s, transform .18s, box-shadow .22s, background .22s;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: none;
+    pointer-events: none;
+}
+
+.btn-primary:hover {
+    background: var(--dark);
+    transform: none;
+    box-shadow: 0 8px 28px rgba(48, 111, 145, .38);
+}
+
+.btn-primary:active {
+    transform: translateY(1px) scale(.995);
+    box-shadow: 0 3px 10px rgba(48, 111, 145, .18);
+}
+
+.btn-primary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 6px rgba(79, 184, 224, .12), 0 8px 28px rgba(48, 111, 145, .28);
+}
+
+.btn-primary:disabled {
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-primary i {
+    transition: transform .18s ease;
+}
+
+.btn-primary:active i {
+    transform: translateX(3px) scale(.98);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    margin: .9rem 0;
+    color: var(--muted);
+    font-size: .73rem;
+    font-weight: 700;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background: #d8eaf2;
+}
+
+.social-btns {
+    display: flex;
+    gap: .75rem;
+}
+
+.social-btn {
+    flex: 1;
+    padding: .55rem;
+    border: 1.5px solid #d0e4ef;
+    border-radius: 10px;
+    background: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: .8rem;
+    font-weight: 800;
+    color: var(--navy);
+    transition: border-color .22s, box-shadow .22s, transform .18s;
+}
+
+.social-btn:hover {
+    border-color: var(--sky);
+    box-shadow: 0 3px 12px rgba(79, 184, 224, .14);
+    transform: none;
+}
+
+.social-btn .fb {
+    color: #1877f2;
+}
+
+.social-btn .ggl {
+    color: #ea4335;
+}
+
+.terms-note {
+    text-align: center;
+    font-size: .7rem;
+    color: var(--muted);
+    margin-top: .8rem;
+    line-height: 1.5;
+}
+
+.terms-note a {
+    color: var(--mid);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.terms-note a:hover {
+    color: var(--dark);
+}
+
+.login-success {
+    display: none;
+    text-align: center;
+    padding: 1rem 0;
+    animation: panelIn .5s var(--ease) both;
+}
+
+.login-success.show {
+    display: block;
+}
+
+.success-ring {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: var(--mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.7rem;
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(48, 111, 145, .3);
+    animation: popIn .5s var(--ease) both;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.12);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.login-success h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 4.5vh, 2.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--navy);
+    margin-bottom: .4rem;
+}
+
+.login-success p {
+    font-size: .85rem;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+}
+
+.btn-go {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .65rem 1.6rem;
+    background: var(--mid);
+    color: #fff;
+    border-radius: 9px;
+    font-weight: 800;
+    font-size: .88rem;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(48, 111, 145, .25);
+    transition: opacity .2s, transform .18s;
+}
+
+.btn-go:hover {
+    transform: none;
+    opacity: 1;
+    background: #d9973a;
+}
+
+.back-site {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .76rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-decoration: none;
+    margin-top: .9rem;
+    justify-content: center;
+    transition: color .2s;
+}
+
+.back-site:hover {
+    color: var(--dark);
+}
+
+.alert-banner {
+    background: rgba(224, 90, 79, .08);
+    border: 1.5px solid rgba(224, 90, 79, .3);
+    padding: .5rem .8rem;
+    font-size: .76rem;
+    font-weight: 700;
+    color: var(--error);
+    display: none;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .8rem;
+    border-radius: 16px;
+}
+
+.alert-banner.show {
+    display: flex;
+    animation: panelIn .3s var(--ease) both;
+}
+
+.phone-prefix {
+    position: absolute;
+    left: .85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: .78rem;
+    font-weight: 800;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+    pointer-events: none;
+}
+
+.phone-prefix+input {
+    padding-left: 4.2rem!important;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .7rem;
+}
+
+.strength-wrap {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .3rem;
+}
+
+.strength-bar {
+    flex: 1;
+    height: 4px;
+    border-radius: 999px;
+    background: #dde;
+    overflow: hidden;
+}
+
+.strength-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width .3s, background .3s;
+    width: 0;
+}
+
+.strength-label {
+    font-size: .66rem;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 44px;
+    text-align: right;
+}
+
+#panelRegister .field {
+    margin-bottom: 1.15rem;
+}
+
+#panelRegister .pw-field {
+    margin-bottom: 1.35rem;
+}
+
+/* Responsive */
+@media (max-height:760px) {
+    .login-greeting p {
+        display: none;
+    }
+    .login-greeting {
+        margin-bottom: .6rem;
+    }
+    .field {
+        margin-bottom: 1.1rem;
+    }
+    #panelRegister .field {
+        margin-bottom: 1.05rem;
+    }
+    .input-wrap input {
+        padding-top: .5rem;
+        padding-bottom: .5rem;
+    }
+    .divider {
+        margin: .65rem 0;
+    }
+    .terms-note {
+        margin-top: .55rem;
+    }
+    .back-site {
+        margin-top: .6rem;
+    }
+}
+
+@media (max-height:640px) {
+    .login-logo img {
+        height: 40px;
+    }
+    .login-greeting h1 {
+        font-size: 1rem;
+    }
+}
+
+/* ── Responsive: tablet & phone (single-column, page scrolls normally) ── */
+@media (max-width:900px) {
+    html,
+    body {
+        height: auto;
+    }
+    body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    .left-panel {
+        display: none;
+    }
+    .right-panel {
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow: visible;
+        padding: 1.5rem max(1.5rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+    }
+    .right-panel::before {
+        display: none;
+    }
+    .login-box {
+        max-width: 460px;
+    }
+    .login-logo img {
+        height: 64px;
+    }
+    .login-greeting p {
+        display: block;
+    }
+    /* 16px inputs stop iOS Safari from zooming in on focus */
+    .input-wrap input {
+        font-size: 16px;
+    }
+}
+
+/* Touch devices: larger tap targets */
+@media (pointer:coarse) {
+    .auth-tab {
+        padding: .7rem 0;
+    }
+    .toggle-pw {
+        right: .3rem;
+        padding: .6rem;
+    }
+    .social-btn,
+    .btn-primary {
+        min-height: 46px;
+    }
+    .remember-row input {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+/* Large phones / small tablets in portrait */
+@media (max-width:600px) {
+    .right-panel {
+        padding-top: 1.2rem;
+    }
+    .login-box {
+        max-width: 100%;
+    }
+}
+
+/* Phones: stack paired fields so nothing is cramped */
+@media (max-width:460px) {
+    .two-col {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .right-panel {
+        padding-left: max(1.1rem, env(safe-area-inset-left));
+        padding-right: max(1.1rem, env(safe-area-inset-right));
+    }
+    .login-greeting h1 {
+        font-size: 1.05rem;
+    }
+    .alert-banner {
+        font-size: .72rem;
+    }
+}
+
+/* Very small phones (e.g. 320–360px) */
+@media (max-width:360px) {
+    .social-btns {
+        flex-direction: column;
+    }
+    .auth-tab {
+        font-size: .78rem;
+    }
+    .terms-note {
+        font-size: .66rem;
+    }
+}
+
+/* Phones in landscape: short screen, so tighten spacing and hide extras */
+@media (max-height:500px) and (orientation:landscape) {
+    .login-logo img {
+        height: 36px;
+    }
+    .login-greeting {
+        display: none;
+    }
+    .right-panel {
+        padding-top: .8rem;
+        padding-bottom: .8rem;
+    }
+}
+
+/* Respect "reduce motion" settings */
+@media (prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+    .plane-anim,
+    .particles {
+        display: none;
+    }
+}
+
+/* ── Warm colour theme for the form side ──
+   These rules come last on purpose: they repaint the form in the same sand and navy colours
+   as the rest of the site (assets/css/style.css, which this page does not load).
+   Some selectors above appear here again; the later rule wins, so keep this section at the end. */
+
+.right-panel {
+    background: var(--sand);
+    border-left: 0;
+    box-shadow: -24px 0 48px -24px rgba(17, 38, 59, .35);
+}
+
+.login-greeting h1 {
+    font-family: PlayfairDisplay, 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(1.6rem, 2.6vw, 2rem);
+    line-height: 1.08;
+    letter-spacing: -.03em;
+}
+
+.login-greeting p {
+    font-size: .88rem;
+    color: var(--drift);
+}
+
+.auth-tabs {
+    background: var(--rattan);
+    border-radius: 999px;
+    padding: 6px;
+}
+
+.auth-tab {
+    padding: .6rem 0;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: .88rem;
+    color: var(--drift);
+    transition: background-color .45s var(--ease-warm), color .45s var(--ease-warm), box-shadow .45s var(--ease-warm);
+}
+
+.auth-tab:hover {
+    color: var(--navy);
+}
+
+.auth-tab.active {
+    background: var(--shell);
+    color: var(--navy);
+    box-shadow: var(--lift);
+}
+
+.field label {
+    color: var(--navy);
+    font-weight: 700;
+    font-size: .84rem;
+}
+
+.input-wrap input {
+    min-height: 48px;
+    border: 1.5px solid transparent;
+    border-radius: 16px;
+    background: var(--rattan);
+    font-weight: 500;
+    font-size: .92rem;
+    transition: background-color .3s var(--ease-warm), border-color .3s var(--ease-warm);
+}
+
+.input-wrap input:hover {
+    background: #ebe5da;
+}
+
+.input-wrap input:focus {
+    background: var(--shell);
+    border-color: var(--mid);
+    box-shadow: none;
+}
+
+.input-wrap input.err {
+    border-color: var(--error);
+    background: #fbf1ee;
+    box-shadow: none;
+}
+
+.input-wrap input.ok {
+    border-color: #5a9a6b;
+}
+
+.input-wrap > i,
+.toggle-pw {
+    color: var(--drift);
+}
+
+.btn-primary {
+    min-height: 52px;
+    border-radius: 999px;
+    background: var(--navy);
+    font-weight: 700;
+    letter-spacing: 0;
+    box-shadow: none;
+    transition: background-color .4s var(--ease-warm), transform .25s var(--ease-warm);
+}
+
+.btn-primary:hover {
+    background: var(--mid);
+    box-shadow: none;
+}
+
+.btn-primary:active {
+    transform: scale(.98);
+    box-shadow: none;
+}
+
+.btn-primary:focus-visible {
+    outline: 2px solid var(--mid);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+.btn-go {
+    min-height: 52px;
+    padding: 0 28px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+    transition: background-color .4s var(--ease-warm), transform .25s var(--ease-warm);
+}
+
+.btn-go:active {
+    transform: scale(.98);
+}
+

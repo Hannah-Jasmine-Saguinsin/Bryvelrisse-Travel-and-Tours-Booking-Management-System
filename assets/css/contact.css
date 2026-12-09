@@ -1,0 +1,678 @@
+/* Contact page. Warm archipelago direction (tokens and shared parts in style.css):
+ framed photo hero with the form resting on it, FAQ on sand, help desk in a framed ink block,
+ closing invitation as a second framed photograph. */
+a {
+    color: inherit;
+}
+
+/* ── Hero + contact form ── */
+.hero-contact {
+    position: relative;
+    margin: 12px;
+    padding: clamp(40px, 6vw, 80px) clamp(16px, 4vw, 48px) clamp(16px, 4vw, 48px);
+    border-radius: var(--r-frame);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(28px, 4vw, 44px);
+    background: url("../images/contacts-hero.jpg") center/cover no-repeat;
+    background-color: var(--ink);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(200deg, rgba(17, 38, 59, 0.35) 0%, rgba(17, 38, 59, 0.7) 45%, rgba(17, 38, 59, 0.9) 100%);
+    pointer-events: none;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: var(--home-max);
+    text-align: left;
+}
+
+.hero-eyebrow {
+    display: block;
+    font-family: Caveat, cursive;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    line-height: 1.1;
+    color: var(--gold);
+    margin-bottom: 0.3em;
+}
+
+.hero-title {
+    font-family: PlayfairDisplay, serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: 0.3em;
+}
+
+/* Only the upright cut of the display face is installed: emphasis is colour, not a faked italic */
+.hero-title em,
+.section-title em {
+    font-style: normal;
+    color: var(--gold);
+}
+
+.hero-sub {
+    font-size: clamp(1rem, 1.4vw, 1.1rem);
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 46ch;
+    margin: 0;
+}
+
+.hero-sub a {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+}
+
+/* Form and contact details share one floating shell frame; inner corners follow the outer one */
+.contact-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--frame);
+    width: 100%;
+    max-width: var(--home-max);
+    padding: var(--frame);
+    border-radius: var(--r-frame);
+    background: var(--shell);
+    box-shadow: var(--float);
+}
+
+.contact-form-card {
+    flex: 1 1 420px;
+    min-width: 0;
+    padding: clamp(22px, 3.5vw, 36px);
+}
+
+.card-title,
+.panel-title {
+    font-family: PlayfairDisplay, serif;
+    font-weight: 900;
+    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 20px;
+}
+
+.contact-info-panel {
+    flex: 0 1 340px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(22px, 3.5vw, 36px);
+    border-radius: var(--r-inner);
+    background: var(--rattan) var(--grain);
+}
+
+.panel-title {
+    margin-bottom: 8px;
+}
+
+.panel-sub {
+    font-size: 0.96rem;
+    color: var(--drift);
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.info-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--shell);
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    box-shadow: var(--lift);
+    transition: background-color 0.4s var(--ease-warm), color 0.4s var(--ease-warm);
+}
+
+.info-item:hover .info-icon {
+    background: var(--gold);
+    color: var(--ink);
+}
+
+.info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.info-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--drift);
+}
+
+.info-text a,
+.info-text span:not(.info-label) {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    transition: color 0.3s var(--ease-warm);
+}
+
+.info-text a:hover {
+    color: var(--primary-color);
+}
+
+.socials-row {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+.social-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--shell);
+    box-shadow: var(--lift);
+    transition: background-color 0.4s var(--ease-warm), transform 0.2s var(--ease-warm);
+}
+
+.social-btn:hover {
+    background: var(--gold);
+}
+
+.social-btn:active {
+    transform: scale(0.94);
+}
+
+/* ── Forms (both) ── */
+.form-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.form-row .form-group {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+    min-width: 0;
+    width: 100%;
+}
+
+.form-group label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.req {
+    color: var(--gold-dark);
+    margin-left: 2px;
+}
+
+.input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    width: 100%;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    color: var(--drift);
+    font-size: 0.88rem;
+    pointer-events: none;
+    transition: color 0.3s var(--ease-warm);
+    z-index: 1;
+}
+
+.input-wrap input,
+.input-wrap select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    font-family: Montserrat, sans-serif;
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--rattan);
+    border: 1.5px solid transparent;
+    border-radius: 16px;
+    padding: 12px 16px 12px 44px;
+    outline: none;
+    transition: background-color 0.3s var(--ease-warm), border-color 0.3s var(--ease-warm);
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.form-group textarea {
+    padding: 14px 16px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.input-wrap input:hover,
+.input-wrap select:hover,
+.form-group textarea:hover {
+    background: #ebe5da;
+}
+
+.input-wrap input::placeholder,
+.form-group textarea::placeholder {
+    color: #8a847a;
+    font-weight: 400;
+}
+
+.input-wrap input:focus,
+.input-wrap select:focus,
+.form-group textarea:focus {
+    background: var(--shell);
+    border-color: var(--primary-color);
+}
+
+.input-wrap:focus-within .input-icon {
+    color: var(--primary-color);
+}
+
+.select-wrap .select-caret {
+    position: absolute;
+    right: 16px;
+    color: var(--drift);
+    font-size: 0.75rem;
+    pointer-events: none;
+}
+
+.form-group.is-invalid input,
+.form-group.is-invalid select,
+.form-group.is-invalid textarea {
+    border-color: #c0392b;
+    background: #fbf1ee;
+}
+
+.err-msg {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #b0301f;
+    min-height: 16px;
+}
+
+/* Banners stay hidden until contact.js adds .show */
+.form-feedback {
+    display: none;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.form-feedback.show {
+    display: flex;
+}
+
+.form-feedback i {
+    margin-top: 0.2em;
+}
+
+.form-feedback.success {
+    background: #e9f3ea;
+    color: #1d5e36;
+}
+
+.form-feedback.error {
+    background: #fbeceb;
+    color: #9f2a1c;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 56px;
+    padding: 0 28px;
+    margin-top: 6px;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: Montserrat, sans-serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: background-color 0.4s var(--ease-warm), transform 0.25s var(--ease-warm);
+}
+
+.btn-primary:hover {
+    background: var(--gold-dark);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-spinner {
+    display: none;
+}
+
+.btn-primary.sending .btn-label {
+    display: none;
+}
+
+.btn-primary.sending .btn-spinner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ── FAQ ── */
+.faq-section {
+    padding: var(--home-y) 24px;
+}
+
+.faq-section .section-header {
+    max-width: 860px;
+}
+
+.section-eyebrow {
+    display: block;
+    font-family: Caveat, cursive;
+    font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+    line-height: 1.1;
+    color: var(--primary-color);
+    margin-bottom: 4px;
+}
+
+.section-title {
+    font-family: PlayfairDisplay, serif;
+    font-weight: 900;
+    font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin: 0;
+}
+
+.title-bar {
+    display: none;
+}
+
+/* Questions as rattan cards; the open one brightens to shell */
+.faq-list {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.faq-item {
+    border-radius: var(--r-inner);
+    background: var(--rattan);
+    overflow: hidden;
+    transition: background-color 0.4s var(--ease-warm), box-shadow 0.4s var(--ease-warm);
+}
+
+.faq-item:has(.faq-question[aria-expanded="true"]) {
+    background: var(--shell);
+    box-shadow: var(--lift);
+}
+
+.faq-question {
+    width: 100%;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 18px 24px;
+    font-family: Montserrat, sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: left;
+}
+
+.faq-question .faq-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    border-radius: 50%;
+    background: var(--shell);
+    font-size: 0.85rem;
+    color: var(--ink);
+    transition: transform 0.5s var(--ease-warm), background-color 0.4s var(--ease-warm);
+}
+
+.faq-question:hover .faq-icon {
+    background: var(--gold);
+}
+
+.faq-question[aria-expanded="true"] .faq-icon {
+    transform: rotate(45deg);
+    background: var(--gold);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s var(--ease-warm);
+}
+
+.faq-answer p {
+    padding: 0 24px 22px;
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: var(--drift);
+    max-width: 68ch;
+}
+
+/* ── Closing invitation: a second framed photograph ── */
+.cta-section {
+    position: relative;
+    margin: clamp(48px, 7vw, 88px) 12px 12px;
+    padding: clamp(56px, 9vw, 120px) clamp(24px, 5vw, 64px);
+    border-radius: var(--r-frame);
+    background: url("../images/contacts-cta.jpg") center/cover no-repeat;
+    background-color: var(--ink);
+    text-align: left;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.cta-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, rgba(17, 38, 59, 0.88) 0%, rgba(17, 38, 59, 0.6) 60%, rgba(17, 38, 59, 0.3) 100%);
+    pointer-events: none;
+}
+
+.cta-content {
+    width: 100%;
+    max-width: var(--home-max);
+    margin: 0 auto;
+}
+
+.cta-content .hero-eyebrow {
+    color: var(--gold);
+}
+
+.cta-title {
+    font-family: PlayfairDisplay, serif;
+    font-weight: 900;
+    font-size: clamp(2.1rem, 5.5vw, 3.75rem);
+    color: var(--white);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    max-width: 16ch;
+    margin-bottom: 1.1rem;
+}
+
+.cta-sub {
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 46ch;
+    margin: 0 0 2rem;
+}
+
+.cta-section .cta-buttons {
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.btn-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 52px;
+    padding: 0 28px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    font-family: Montserrat, sans-serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.4s var(--ease-warm), color 0.4s var(--ease-warm), border-color 0.4s var(--ease-warm), transform 0.25s var(--ease-warm);
+}
+
+.btn-cta:active {
+    transform: scale(0.98);
+}
+
+.btn-cta.primary {
+    background: var(--gold);
+    color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-cta.primary:hover {
+    background: var(--gold-dark);
+}
+
+.btn-cta.outline {
+    background: transparent;
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+.btn-cta.outline:hover {
+    border-color: var(--shell);
+    background: var(--shell);
+    color: var(--ink);
+}
+
+/* Scroll reveal (contact.js adds .visible); content is never hidden while waiting for it */
+.reveal {
+    opacity: 1;
+}
+
+/* ── Tablet ── */
+@media (max-width: 900px) {
+    .contact-wrapper {
+        flex-direction: column;
+    }
+    .contact-info-panel {
+        flex: 1 1 auto;
+    }
+}
+
+/* ── Phone ── */
+@media (max-width: 768px) {
+    .hero-contact,
+    .cta-section {
+        margin-left: 8px;
+        margin-right: 8px;
+        border-radius: 24px;
+    }
+    .contact-wrapper {
+        border-radius: 20px;
+    }
+    .contact-info-panel {
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .faq-section {
+        padding: 64px 16px;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .form-row .form-group {
+        flex: 1 1 auto;
+    }
+    .faq-question {
+        padding: 16px 18px;
+    }
+    .faq-answer p {
+        padding: 0 18px 18px;
+    }
+    .cta-section .cta-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .btn-cta {
+        width: 100%;
+    }
+}
