@@ -1,0 +1,755 @@
+/* account.css - styles for the My Account page (account.php) */
+
+/* Page layout: photo header on top, profile card on the left, details and bookings on the right.
+ Colors like --ink, --rattan and --gold come from style.css. */
+.acct-hero,
+.acct-wrap,
+.login-now {
+    --muted: var(--drift);
+    --danger: #a3402f;
+    --ease: var(--ease-warm);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Header: one framed photograph, greeting set low and left */
+.acct-hero {
+    position: relative;
+    margin: 12px;
+    min-height: clamp(220px, 32vh, 320px);
+    display: flex;
+    align-items: flex-end;
+    border-radius: var(--r-frame);
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--white);
+    background: url("../images/home-hero.jpg") center/cover no-repeat var(--ink);
+}
+
+.acct-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(200deg, rgba(17,38,59,.2) 0%, rgba(17,38,59,.55) 48%, rgba(17,38,59,.88) 100%);
+}
+
+.acct-hero-in {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(1.75rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.acct-hero small {
+    display: block;
+    font-family: Caveat, cursive;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    line-height: 1.1;
+    color: var(--gold);
+    margin-bottom: .2em;
+}
+
+.acct-hero h1 {
+    font-family: PlayfairDisplay, serif;
+    font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+    font-weight: 900;
+    line-height: .98;
+    letter-spacing: -.03em;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .acct-hero {
+        margin: 8px;
+        border-radius: 24px;
+    }
+}
+
+/* Layout: identity rail + wide column of shell cards */
+.acct-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 2.5rem) 1.25rem 0;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 1.75rem);
+    align-items: start;
+}
+
+.acct-wrap > div {
+    display: grid;
+    gap: clamp(1rem, 3vw, 1.75rem);
+}
+
+@media (max-width: 860px) {
+    .acct-wrap {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (min-width: 861px) and (min-height: 720px) {
+    .acct-wrap > aside {
+        position: sticky;
+        top: 96px;
+    }
+}
+
+.card {
+    color: var(--ink);
+    padding: clamp(1.4rem, 3.5vw, 2.25rem);
+    border-radius: var(--r-inner);
+    background: var(--shell);
+    box-shadow: var(--lift);
+}
+
+.card h2 {
+    font-family: PlayfairDisplay, serif;
+    font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    margin-bottom: .4rem;
+}
+
+.card .lead {
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.7;
+    max-width: 60ch;
+    margin-bottom: 1.25rem;
+}
+
+.card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+/* Identity rail */
+.profile-card h3 {
+    font-family: PlayfairDisplay, serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    overflow-wrap: anywhere;
+}
+
+.profile-card .email {
+    color: var(--muted);
+    font-size: .88rem;
+    overflow-wrap: anywhere;
+    margin-top: .15rem;
+}
+
+.role {
+    display: inline-block;
+    margin-top: .75rem;
+    padding: .3rem .8rem;
+    border-radius: 999px;
+    background: var(--rattan);
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: capitalize;
+    color: var(--muted);
+}
+
+.role.admin {
+    background: var(--gold);
+    color: var(--ink);
+}
+
+.facts {
+    margin-top: 1.1rem;
+    padding: .35rem 1rem;
+    border-radius: 16px;
+    background: var(--rattan) var(--grain);
+    font-size: .88rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.facts div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .55rem 0;
+}
+
+.facts div + div {
+    border-top: 1px solid rgba(17,38,59,.07);
+}
+
+.facts span:first-child {
+    color: var(--muted);
+}
+
+.facts span:last-child {
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.side-links {
+    display: grid;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+
+/* Avatar: a print in a shell ring */
+.avatar-wrap {
+    position: relative;
+    width: 92px;
+    margin-bottom: 1.1rem;
+}
+
+.avatar {
+    position: relative;
+    overflow: hidden;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--rattan);
+    color: var(--ink);
+    font-family: PlayfairDisplay, serif;
+    font-size: 2rem;
+    font-weight: 900;
+    box-shadow: 0 0 0 4px var(--shell), 0 0 0 5px var(--rattan);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.avatar-view {
+    padding: 0;
+    border: 0;
+    cursor: zoom-in;
+}
+
+.avatar-badge {
+    position: absolute;
+    bottom: -4px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+    border: 3px solid var(--shell);
+    display: grid;
+    place-items: center;
+    font-size: .72rem;
+    cursor: pointer;
+    transition: background-color .3s var(--ease), transform .2s var(--ease);
+}
+
+.avatar-badge:active {
+    transform: scale(.94);
+}
+
+.badge-edit {
+    right: -8px;
+    background: var(--gold);
+    color: var(--ink);
+}
+
+.badge-edit:hover {
+    background: var(--gold-dark);
+}
+
+.badge-remove {
+    left: -8px;
+    background: var(--danger);
+    color: var(--white);
+}
+
+.badge-remove:hover {
+    background: #84281f;
+}
+
+.badge-form {
+    margin: 0;
+}
+
+.avatar-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    z-index: 10000;
+    border: 0;
+    border-radius: var(--r-frame);
+    padding: var(--frame);
+    width: min(92vw, 460px);
+    height: fit-content;
+    max-height: 92vh;
+    overflow: hidden;
+    background: var(--shell);
+    box-shadow: var(--float);
+}
+
+.avatar-dialog[open] {
+    display: block;
+    animation: acct-rise .55s var(--ease);
+}
+
+.avatar-dialog::backdrop {
+    background: rgba(17,38,59,.82);
+}
+
+.avatar-dialog img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(92vh - 16px);
+    object-fit: contain;
+    border-radius: var(--r-inner);
+}
+
+.dialog-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 0;
+    background: var(--shell);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color .3s var(--ease);
+}
+
+.dialog-close:hover {
+    background: var(--gold);
+}
+
+@keyframes acct-rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(.98);
+    }
+}
+
+/* Buttons: gold for "Book a trip", ink to save, outline for the quieter choice */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 48px;
+    padding: 0 1.5rem;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    font: inherit;
+    font-weight: 700;
+    font-size: .92rem;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease), transform .25s var(--ease);
+}
+
+.btn:active {
+    transform: scale(.98);
+}
+
+.btn-primary {
+    background: var(--ink);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--primary-color);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45);
+}
+
+.btn-gold:hover {
+    background: var(--gold-dark);
+}
+
+.btn-ghost {
+    background: transparent;
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.btn-ghost:hover {
+    background: var(--ink);
+    color: var(--white);
+}
+
+.btn-danger {
+    background: transparent;
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.btn-danger:hover {
+    background: var(--danger);
+    color: var(--white);
+}
+
+.btn-sm {
+    min-height: 40px;
+    padding: 0 1.1rem;
+    font-size: .84rem;
+}
+
+.btn-logout {
+    width: 100%;
+}
+
+.icon-btn {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 0;
+    background: var(--rattan);
+    color: var(--ink);
+    font-size: .95rem;
+    cursor: pointer;
+    transition: background-color .4s var(--ease), color .4s var(--ease), transform .2s var(--ease);
+}
+
+.icon-btn:hover {
+    background: var(--gold);
+}
+
+.icon-btn[aria-expanded=true] {
+    background: var(--ink);
+    color: var(--white);
+}
+
+.icon-btn:active {
+    transform: scale(.94);
+}
+
+/* Messages */
+.flash {
+    padding: .9rem 1.15rem;
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: .92rem;
+}
+
+.flash.ok {
+    background: #e9f3ea;
+    color: #2f6b3f;
+}
+
+.flash.err {
+    background: #fbeceb;
+    color: var(--danger);
+}
+
+.errors {
+    background: #fbeceb;
+    color: var(--danger);
+    border-radius: 16px;
+    padding: .8rem 1rem .8rem 2.1rem;
+    margin-bottom: 1rem;
+    font-size: .88rem;
+    line-height: 1.55;
+    list-style: disc;
+}
+
+/* Forms: rattan wells that brighten when focused */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-grid .full {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 560px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.acct-wrap label {
+    display: block;
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: .4rem;
+}
+
+.acct-wrap label small {
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.acct-wrap :is(input[type=text], input[type=email], input[type=password], input[type=number], select, textarea) {
+    width: 100%;
+    min-height: 52px;
+    padding: .75rem 1rem;
+    border: 1.5px solid transparent;
+    border-radius: 16px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--rattan);
+    transition: background-color .3s var(--ease), border-color .3s var(--ease);
+}
+
+.acct-wrap :is(input, select, textarea):hover {
+    background: #ebe5da;
+}
+
+.acct-wrap :is(input, select, textarea):focus {
+    outline: none;
+    background: var(--shell);
+    border-color: var(--primary-color);
+}
+
+.acct-wrap input[readonly],
+.acct-wrap input[readonly]:hover {
+    background: var(--sand);
+    border-color: var(--rattan);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.info-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .5rem;
+    margin: 0;
+}
+
+.info-list > div {
+    padding: .85rem 1.1rem;
+    border-radius: 16px;
+    background: var(--rattan);
+}
+
+.info-list .full {
+    grid-column: 1 / -1;
+}
+
+.info-list dt {
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.info-list dd {
+    margin: .15rem 0 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+    .info-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Bookings: each inquiry is a rattan row; the reference number leads */
+#bookings {
+    display: grid;
+    gap: .5rem;
+}
+
+#bookings > h2,
+#bookings > .lead {
+    margin-bottom: 0;
+}
+
+#bookings > .lead {
+    margin-bottom: .75rem;
+}
+
+.booking {
+    padding: 1.1rem 1.25rem 1.2rem;
+    border-radius: 20px;
+    background: var(--rattan);
+}
+
+.booking-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: .75rem;
+    flex-wrap: wrap;
+}
+
+.ref {
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.booking h3 {
+    font-family: PlayfairDisplay, serif;
+    font-size: 1.25rem;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    margin: .15rem 0 .1rem;
+    overflow-wrap: anywhere;
+}
+
+.meta {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.7;
+    margin-top: .35rem;
+    max-width: 65ch;
+    font-variant-numeric: tabular-nums;
+}
+
+.chip {
+    display: inline-block;
+    padding: .35rem .85rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.chip-new {
+    background: var(--gold);
+    color: var(--ink);
+}
+
+.chip-contacted {
+    background: var(--shell);
+    color: var(--primary-color);
+}
+
+.chip-closed {
+    background: #e2eee2;
+    color: #2f6b3f;
+}
+
+.booking details {
+    margin-top: .6rem;
+    font-size: .9rem;
+}
+
+.booking summary {
+    width: fit-content;
+    cursor: pointer;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.booking details p {
+    margin-top: .4rem;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    max-width: 65ch;
+}
+
+.booking-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .9rem;
+}
+
+.booking-actions form {
+    margin: 0;
+}
+
+.edit-form {
+    margin-top: 1rem;
+    padding: 1.15rem;
+    background: var(--shell);
+    border-radius: 16px;
+}
+
+.edit-form :is(input, select, textarea) {
+    background: var(--sand) !important;
+}
+
+.edit-form :is(input, select, textarea):focus {
+    background: var(--shell) !important;
+}
+
+.locked {
+    color: var(--muted);
+    font-size: .84rem;
+    line-height: 1.55;
+    margin-top: .75rem;
+    max-width: 65ch;
+}
+
+.empty {
+    padding: 1.25rem 1.35rem;
+    border-radius: 20px;
+    background: var(--rattan);
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.empty a {
+    color: var(--primary-color);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Guest screen */
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1.1rem;
+}
+
+.login-now {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 2.5rem) 1.25rem 0;
+}
+
+.login-now .card {
+    max-width: 36rem;
+}
+
+.login-now h2 {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.login-now .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .acct-wrap *,
+    .login-now * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

@@ -1,5 +1,118 @@
 <?php
+// index.php - home page
+// Most of this page is plain HTML. The only database part is the "Philippine islands" section:
+// it lists our domestic packages with their price, dates and inclusions.
+
 require_once __DIR__ . '/back-end/database.php';
+require_once __DIR__ . '/back-end/helpers.php';
+
+// Photo for each island (destination name => photo)
+$islandPhotos = [
+    'Batanes, Philippines'           => 'assets/images/destination/batanes.jpg',
+    'Boracay, Philippines'           => 'assets/images/destiimages/boracay.jpg',
+    'El Nido, Philippines'           => 'assets/images/destiimages/el-nido.jpg',
+    'Iloilo & Guimaras, Philippines' => 'assets/images/destiimages/iloilo.jpg',
+];
+
+// "2026-12-08" and "2026-12-12" -> "Dec 8 to 12, 2026"
+function formatTripDates($departDate, $returnDate)
+{
+    $from = strtotime($departDate);
+    if (!$returnDate) {
+        return date('M j, Y', $from);
+    }
+
+    $to = strtotime($returnDate);
+    if (date('Y-m', $from) === date('Y-m', $to)) {
+        return date('M j', $from) . ' to ' . date('j, Y', $to); // same month
+    }
+    return date('M j', $from) . ' to ' . date('M j, Y', $to);
+}
+
+$islands = [];
+
+try {
+    // Domestic packages, with their lowest peso price and how many prices they have
+    $packages = $pdo->query("SELECT p.id, p.name, p.destination, p.duration_days, p.duration_nights, p.airline, p.inclusions,
+            (SELECT MIN(t.amount) FROM package_price_tiers t WHERE t.package_id = p.id AND t.currency = 'PHP' AND t.amount > 0) AS from_price,
+            (SELECT COUNT(*) FROM package_price_tiers t WHERE t.package_id = p.id AND t.amount > 0) AS tier_count
+        FROM packages p
+        WHERE p.is_active = 1 AND p.region = 'domestic'
+        ORDER BY p.destination")->fetchAll();
+
+    $dateQuery = $pdo->prepare("SELECT depart_date, return_date, departure_city
+        FROM package_departures
+        WHERE package_id = ? AND status = 'available' AND depart_date >= GREATEST(CURDATE(), ?)
+        ORDER BY depart_date");
+
+    foreach ($packages as $package) {
+        if (!$package['from_price']) {
+            continue; // no price yet
+        }
+
+        $dateQuery->execute([$package['id'], MIN_DEPARTURE_DATE]);
+        $departures = $dateQuery->fetchAll();
+        if (!$departures) {
+            continue; // we only show packages with an upcoming departure
+        }
+
+        // The first 3 dates, the rest are shown as "and N more"
+        $dates = [];
+        foreach (array_slice($departures, 0, 3) as $departure) {
+            $dates[] = formatTripDates($departure['depart_date'], $departure['return_date']);
+        }
+
+        // Departure cities without repeats
+        $cities = [];
+        foreach ($departures as $departure) {
+            if (!in_array($departure['departure_city'], $cities, true)) {
+                $cities[] = $departure['departure_city'];
+            }
+        }
+
+        // Short facts, for example "4 days, 3 nights", "Flies Cebu Pacific", "Leaves from Manila"
+        $facts = [];
+        if ($package['duration_days']) {
+            $duration = (int) $package['duration_days'] . ' days';
+            if ($package['duration_nights']) {
+                $duration .= ', ' . (int) $package['duration_nights'] . ' nights';
+            }
+            $facts[] = $duration;
+        }
+        if ($package['airline']) {
+            $facts[] = 'Flies ' . $package['airline'];
+        }
+        if ($cities) {
+            $facts[] = 'Leaves from ' . implode(' or ', $cities);
+        }
+
+        // Inclusions are saved one per line
+        $inclusions = [];
+        foreach (preg_split('/\R/', (string) $package['inclusions']) as $line) {
+            if (trim($line) !== '') {
+                $inclusions[] = trim($line);
+            }
+        }
+
+        $islands[] = [
+            'name'        => $package['name'],
+            'destination' => $package['destination'],
+            'short'       => trim(preg_replace('/,\s*Philippines$/i', '', $package['destination'])), // "Boracay"
+            'photo'       => $islandPhotos[$package['destination']] ?? 'assets/images/home-hero.jpg',
+            'facts'       => $facts,
+            'dates'       => $dates,
+            'more_dates'  => count($departures) - count($dates),
+            'incl'        => array_slice($inclusions, 0, 6),
+            'more_incl'   => max(0, count($inclusions) - 6),
+            'from_price'  => (float) $package['from_price'],
+            'many_tiers'  => (int) $package['tier_count'] > 1,
+        ];
+    }
+} catch (PDOException $e) {
+    error_log('index.php could not load the islands: ' . $e->getMessage());
+    $islands = []; // the section is simply left out
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -7,70 +120,51 @@ require_once __DIR__ . '/back-end/database.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!--Search Bar JS-->
-    <script src="js/searchbar.js" defer></script>
-
-    <!--Home Page JS-->
-    <script src="js/home.js" defer></script>
-    <script src="js/navbar.js" defer></script>
-    
-    <!-- Global CSS -->
-    <link rel="stylesheet" href="css/style.css">
-
-    <!-- Navbar CSS -->
-    <link rel="stylesheet" href="css/navbar.css">
-
-    <!-- Home Page CSS -->
-    <link rel="stylesheet" href="css/home.css">
-
-    <!--Search Bar CSS-->
-    <link rel="stylesheet" href="css/searchbar.css">
-
-    <!-- Font Awesome -->
-    <script src="https://kit.fontawesome.com/6a1f3f4237.js" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
+    <meta name="description" content="Bryvelrisse Travel and Tours in Angono, Rizal: local and international tour packages, flights, hotels and visa help, arranged by a travel consultant.">
     <title>Home | Bryvelrisse Travel and Tours</title>
+
+    <!-- Icons (Font Awesome, stored locally) -->
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+
+    <!-- Styles: global first, then this page -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="assets/css/home.css">
+    <link rel="stylesheet" href="assets/css/searchbar.css">
+
+    <!-- Scripts (defer = run after the HTML has loaded) -->
+    <script src="assets/js/navbar.js" defer></script>
+    <script src="assets/js/searchbar.js" defer></script>
+    <script src="assets/js/home.js" defer></script>
+    <script src="assets/js/islands.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Navbar -->
-    <nav class="navigation">
-        <a href="index.php" class="logo"><img src="assets/images/Bryvelrisse-Logo.png" alt="Bryvelrisse Travel and Tours brand mark with mountain sun airplane and palm tree" style="height: 60px; width: auto;"></a>
-        <div class="nav-links">
-            <a href="index.php">Home</a>
-            <a href="destinations.php">Destinations</a>
-            <a href="about.php">About</a>
-            <a href="contact.php">Contact</a>
-            <a href="booking.php" class="btn-booking">
-                <i class="fa-solid fa-plane nav-icon" aria-hidden="true"></i>
-                Booking
-            </a>
-            <?php if (!empty($_SESSION['user_id'])): ?><a href="back-end/logout.php" class="btn-login"><i class="fa-solid fa-user nav-icon" aria-hidden="true"></i> Log Out</a><?php else: ?><a href="login.php" class="btn-login"><i class="fa-solid fa-user nav-icon" aria-hidden="true"></i> Log In</a><?php endif; ?>
-        </div>
-        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-    </nav>
+    <?php
+    $activePage = 'home';
+    $root = '';
+    include __DIR__ . '/includes/navbar.php';
+    ?>
+
+    <main id="main">
 
     <!-- Hero -->
     <div class="hero-section" id="section-1">
         <div class="hero-content">
             <h1>Bryvelrisse Travel and Tours</h1>
-            <h2>WANDER TO WONDER</h2>
+            <h2>Wander to wonder</h2>
             <p>
-                Thoughtfully crafted journeys designed to turn travel
-                dreams into unforgettable experiences.
+                Flights, hotels, tours and transfers, arranged for you by a travel
+                consultant. Tell us where and when. We handle the rest.
             </p>
         </div>
 
         <div class="btn-hero">
-            <a href="destinations.php" class="btn-1">
-                <i class="fa-regular fa-compass"></i>
-                Explore Now
+            <a href="pages/destinations.php" class="btn-1">
+                See the packages
             </a>
-            <a href="contact.php" class="btn-2">Plan your journey</a>
+            <a href="pages/contact.php" class="btn-2">Ask a consultant</a>
         </div>
         <!--Search Bar-->
         <div class="search-bar" role="search" aria-label="Destination search">
@@ -141,7 +235,7 @@ require_once __DIR__ . '/back-end/database.php';
                     <div class="people-row">
                         <div>
                             <span class="people-row__label">Adult</span>
-                            <span class="people-row__sub">Ages 18 above</span>
+                            <span class="people-row__sub">Ages 13 and above</span>
                         </div>
                         <div class="people-counter">
                             <button class="counter-btn" id="adult-dec" type="button" aria-label="Decrease adults">−</button>
@@ -152,7 +246,7 @@ require_once __DIR__ . '/back-end/database.php';
                     <div class="people-row">
                         <div>
                             <span class="people-row__label">Children</span>
-                            <span class="people-row__sub">Ages 0–17</span>
+                            <span class="people-row__sub">Ages 0–12</span>
                         </div>
                         <div class="people-counter">
                             <button class="counter-btn" id="child-dec" type="button" aria-label="Decrease children">−</button>
@@ -172,11 +266,83 @@ require_once __DIR__ . '/back-end/database.php';
         <!--End of Search Bar-->
     </div>
 
+    <!-- Philippine islands (from the database) -->
+    <?php if ($islands): ?>
+    <section class="islands" id="islands" aria-labelledby="islands-title">
+        <div class="islands__inner">
+            <header class="islands__head">
+                <span class="eyebrow">Close to home</span>
+                <h2 id="islands-title">Philippine islands</h2>
+                <p>Every price here is per person, in pesos, with what it covers listed beside it. Pick an island, say how many are going, and see where the total starts.</p>
+            </header>
+
+            <div class="islands__controls">
+                <div class="island-tabs" role="tablist" aria-label="Philippine destinations">
+                    <?php foreach ($islands as $i => $p): ?>
+                    <button type="button" class="island-tab" role="tab" id="island-tab-<?= $i ?>" aria-controls="island-panel-<?= $i ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>" tabindex="<?= $i === 0 ? '0' : '-1' ?>"><?= h($p['short']) ?></button>
+                    <?php endforeach; ?>
+                </div>
+                <div class="guests" role="group" aria-label="Number of travellers">
+                    <span class="guests__label">Travellers</span>
+                    <button type="button" class="guests__btn" id="guests-dec" aria-label="One fewer traveller">&minus;</button>
+                    <output class="guests__val" id="guests-val" aria-live="polite">1</output>
+                    <button type="button" class="guests__btn" id="guests-inc" aria-label="One more traveller">+</button>
+                </div>
+            </div>
+
+            <?php foreach ($islands as $i => $p): ?>
+            <article class="island-panel" role="tabpanel" id="island-panel-<?= $i ?>" aria-labelledby="island-tab-<?= $i ?>" tabindex="0" data-price="<?= (int) round($p['from_price']) ?>"<?= $i === 0 ? '' : ' hidden' ?>>
+                <figure class="island-photo">
+                    <div class="island-photo__clip"><img src="<?= h($p['photo']) ?>" alt="<?= h($p['short']) ?>" loading="lazy"></div>
+                    <figcaption><?= h($p['short']) ?></figcaption>
+                </figure>
+                <div class="island-body">
+                    <h3><?= h($p['name']) ?></h3>
+                    <?php if ($p['facts']): ?><p class="island-facts"><?= h(implode(' · ', $p['facts'])) ?></p><?php endif; ?>
+
+                    <p class="island-sub">Next departures</p>
+                    <ul class="island-dates">
+                        <?php foreach ($p['dates'] as $d): ?><li><?= h($d) ?></li><?php endforeach; ?>
+                        <?php if ($p['more_dates']): ?><li class="more">and <?= (int) $p['more_dates'] ?> more</li><?php endif; ?>
+                    </ul>
+
+                    <?php if ($p['incl']): ?>
+                    <p class="island-sub">In the price</p>
+                    <ul class="island-incl">
+                        <?php foreach ($p['incl'] as $line): ?><li><?= h($line) ?></li><?php endforeach; ?>
+                        <?php if ($p['more_incl']): ?><li class="more">and <?= (int) $p['more_incl'] ?> more on the flyer</li><?php endif; ?>
+                    </ul>
+                    <?php endif; ?>
+
+                    <div class="island-price">
+                        <div>
+                            <span class="island-price__label">From</span>
+                            <strong class="money">&#8369;<?= number_format($p['from_price']) ?></strong><small>per person</small>
+                        </div>
+                        <div class="island-total">
+                            <span class="island-price__label" data-guests-label>1 traveller, from</span>
+                            <strong class="money" data-total>&#8369;<?= number_format($p['from_price']) ?></strong>
+                        </div>
+                    </div>
+                    <p class="island-note">This is an estimated starting price and may vary. The final amount depends on your date<?= $p['many_tiers'] ? ', hotel, room sharing' : '' ?> and airfare, and children (0 to 12), senior citizens and PWD may get discounts. A consultant confirms it with you before you pay anything.</p>
+
+                    <div class="island-actions">
+                        <a class="btn-warm" href="pages/booking.php?destination=<?= rawurlencode($p['destination']) ?>">Book <?= h($p['short']) ?></a>
+                        <a class="link-warm" href="pages/destinations.php">See every trip</a>
+                    </div>
+                </div>
+            </article>
+            <?php endforeach; ?>
+        </div>
+    </section>
+    <?php endif; ?>
+
     <!-- Packages -->
     <section class="package-gallery" id="packages">
         <div class="section-header">
-            <h3>Explore Our Packages</h3>
-            <p class="section-subtitle">Handpicked destinations crafted just for you</p>
+            <span class="eyebrow">On the flyers</span>
+            <h3>Current packages</h3>
+            <p class="section-subtitle">Ten trips we are booking now, with departures from Manila and Cebu. Tap a flyer to read it in full.</p>
         </div>
 
         <div class="gallery-scroll-area">
@@ -347,8 +513,9 @@ require_once __DIR__ . '/back-end/database.php';
     <!-- Why Choose Us -->
     <section class="why-choose-us" id="why-us">
         <div class="section-header">
-            <h3>Why Choose Us</h3>
-            <p class="section-subtitle">The values that drive every journey we plan</p>
+            <span class="eyebrow">Our word</span>
+            <h3>How we work</h3>
+            <p class="section-subtitle">Six things you can hold us to on every trip we plan.</p>
         </div>
 
         <div class="values-grid">
@@ -405,8 +572,9 @@ require_once __DIR__ . '/back-end/database.php';
     <!-- Testimonials -->
     <section class="testimonials-slider" id="testimonials">
         <div class="section-header">
-            <h3>What Travellers Say</h3>
-            <p class="section-subtitle">Real stories from real adventurers</p>
+            <span class="eyebrow">From the guestbook</span>
+            <h3>What travellers say</h3>
+            <p class="section-subtitle">In their own words, after the trip.</p>
         </div>
 
         <div class="slider-container">
@@ -418,7 +586,7 @@ require_once __DIR__ . '/back-end/database.php';
                 <div class="slider-track" id="sliderTrack">
                     <div class="testimonial-slide">
                         <div class="testi-card">
-                            <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+                            <div class="testi-stars" aria-label="Rated 5 out of 5">5.0 <span>/ 5</span></div>
                             <blockquote>
                                 "Super smooth and hassle-free experience! From March 31 to April 1, everything was already arranged for us. Yung mga flights, hotel, tours, and transfers. As a family, sobrang dali lang namin nag-enjoy without worrying about anything. Highly recommended for families!"
                             </blockquote>
@@ -434,7 +602,7 @@ require_once __DIR__ . '/back-end/database.php';
 
                     <div class="testimonial-slide">
                         <div class="testi-card">
-                            <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+                            <div class="testi-stars" aria-label="Rated 5 out of 5">5.0 <span>/ 5</span></div>
                             <blockquote>
                                 "As a first-time traveler kasama ko pa girlfriend ko, sobrang dali ng buong trip. Everything went smoothly and organized. We didn't stress at all and focused lang kami sa pag-explore and picture taking. Definitely worth it!"
                             </blockquote>
@@ -450,7 +618,7 @@ require_once __DIR__ . '/back-end/database.php';
 
                     <div class="testimonial-slide">
                         <div class="testi-card">
-                            <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+                            <div class="testi-stars" aria-label="Rated 5 out of 5">5.0 <span>/ 5</span></div>
                             <blockquote>
                                 "Finally, natuloy din! Me and my best friend always dreamed of going to China, parang napapanood lang namin sa C-dramas before. The whole plan was easy and well arranged. Super unforgettable experience!"
                             </blockquote>
@@ -466,7 +634,7 @@ require_once __DIR__ . '/back-end/database.php';
 
                     <div class="testimonial-slide">
                         <div class="testi-card">
-                            <div class="testi-stars">⭐⭐⭐⭐ <span style="opacity:0.4">⭐</span> <small>(4.9)</small></div>
+                            <div class="testi-stars" aria-label="Rated 4.9 out of 5">4.9 <span>/ 5</span></div>
                             <blockquote>
                                 "Booking was very easy and organized. I traveled with my employees and everything went smoothly from start to finish. It made our trip stress-free and enjoyable."
                             </blockquote>
@@ -482,7 +650,7 @@ require_once __DIR__ . '/back-end/database.php';
 
                     <div class="testimonial-slide">
                         <div class="testi-card">
-                            <div class="testi-stars">⭐⭐⭐⭐ <span style="opacity:0.4">⭐</span> <small>(4.8)</small></div>
+                            <div class="testi-stars" aria-label="Rated 4.8 out of 5">4.8 <span>/ 5</span></div>
                             <blockquote>
                                 "My wife, our young son, and I had a wonderful honeymoon trip. Everything was planned perfectly. We just enjoyed every moment without worrying about logistics."
                             </blockquote>
@@ -498,7 +666,7 @@ require_once __DIR__ . '/back-end/database.php';
 
                     <div class="testimonial-slide">
                         <div class="testi-card">
-                            <div class="testi-stars">⭐⭐⭐⭐ <span style="opacity:0.4">⭐</span> <small>(4.5)</small></div>
+                            <div class="testi-stars" aria-label="Rated 4.5 out of 5">4.5 <span>/ 5</span></div>
                             <blockquote>
                                 "It was a sudden trip for me and my kids, but everything worked out perfectly. This trip gave us more time together before my son leaves for college. Very meaningful and smooth experience."
                             </blockquote>
@@ -525,22 +693,22 @@ require_once __DIR__ . '/back-end/database.php';
     <!--CTA SECTION-->
 <section class="cta-section">
     <div class="cta-inner">
-        <p class="cta-accent">Your next journey awaits</p>
+        <p class="cta-accent">Where to next?</p>
 
         <h2 class="cta-heading">
-        Find your perfect trip,<br><em>your way</em>
+        Pick a package, or have one <em>built for you</em>
         </h2>
 
         <p class="cta-sub">
-            Whether custom-designed or curated, we create unforgettable experiences.
+            Choose from the trips above, or send us your dates and budget and we will put an itinerary together.
         </p>
 
         <div class="cta-buttons">
         <a href="#packages" class="cta-btn cta-btn--primary">
-            <i class="fa-solid fa-paper-plane"></i>Browse featured packages
+            Browse the packages
         </a>
-        <a href="contact.php?concern=custom" class="cta-btn cta-btn--secondary">
-            <i class="fa-solid fa-user-plus"></i> Ask for a custom itinerary
+        <a href="pages/contact.php?concern=custom" class="cta-btn cta-btn--secondary">
+            Ask for a custom itinerary
         </a>
         </div>
     </div>
@@ -554,72 +722,9 @@ require_once __DIR__ . '/back-end/database.php';
     </div>
 </section>
     <!-- Button -->
-    <button id="back-to-top" aria-label="Back to top">
-    <i class="fa-solid fa-chevron-up"></i>
-    </button>
+    </main>
 
-    <!--(Footer)-->
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <div class="footer-main">
-                <div class="footer-brand">
-                    <a href="index.php" class="footer-logo">Bryvelrisse<br><span>Travel and Tours</span></a>
-                    <p class="footer-tagline">Crafting unforgettable journeys since 2019. Your adventure begins with a single step.</p>
-                    <div class="footer-socials">
-                        <a href="https://www.facebook.com/share/1YTtkZ2UkY/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="tel:+639422699852" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
-                        <a href="mailto:bryvelrissetravelandtours@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
-                        <a href="https://www.google.com/maps/place/Bryvelrisse+Travel+and+Tours/@14.5233841,121.1476712,17z/data=!4m15!1m8!3m7!1s0x3397c6955a4ae49d:0xab32088e8de36c2d!2s336+E+Bautista+St,+Angono,+1930+Rizal!3b1!8m2!3d14.5233841!4d121.1476712!16s%2Fg%2F11f776jr0_!3m5!1s0x3397c78057d49b99:0xb929b7ba022f704f!8m2!3d14.5235852!4d121.1475056!16s%2Fg%2F11flbfqtfb?entry=ttu&g_ep=EgoyMDI2MDUxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" aria-label="Location">
-                            <i class="fa-solid fa-location-dot"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Company</h4>
-                    <ul>
-                        <li><a href="about.php">About Us</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Support</h4>
-                    <ul>
-                        <li><a href="contact.php#faq">FAQ</a></li>
-                        <li><a href="contact.php">Contact</a></li>
-                        <li><a href="terms.php" target="_blank">Terms</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-col footer-contact">
-                <h4>Contact Info</h4>
-                <ul class="footer-contact-list">
-                    <li>
-                        <i class="fa-solid fa-phone"></i>
-                        <a href="tel:+639422699852">+63 942 269 9852</a>
-                    </li>
-                    <li>
-                        <i class="fa-solid fa-location-dot"></i>
-                        <a href="https://www.google.com/maps/place/Bryvelrisse+Travel+and+Tours/@14.5233841,121.1476712,17z/data=!4m15!1m8!3m7!1s0x3397c6955a4ae49d:0xab32088e8de36c2d!2s336+E+Bautista+St,+Angono,+1930+Rizal!3b1!8m2!3d14.5233841!4d121.1476712!16s%2Fg%2F11f776jr0_!3m5!1s0x3397c78057d49b99:0xb929b7ba022f704f!8m2!3d14.5235852!4d121.1475056!16s%2Fg%2F11flbfqtfb?entry=ttu&g_ep=EgoyMDI2MDUxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">336 E. Bautista St., Brgy. San Vicente, Angono, Philippines, 1930</a>
-                    </li>
-                    <li>
-                        <i class="fa-regular fa-envelope"></i>
-                        <a href="mailto:bryvelrissetravelandtours@gmail.com">bryvelrissetravelandtours@gmail.com</a>
-                    </li>
-                    <li>
-                        <i class="fa-brands fa-facebook-f"></i>
-                        <a href="https://www.facebook.com/share/1YTtkZ2UkY/" target="_blank" rel="noopener">Bryvelrisse Travel and Tours</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2026 Bryvelrisse Travel and Tours. All rights reserved.</p>
-            <p>Designed with <i class="fa-solid fa-heart" style="color:#F0B13D;"></i> for every traveler</p>
-        </div>
-    </footer>
+    <?php include __DIR__ . '/includes/footer.php'; ?>
 </body>
 
 </html>

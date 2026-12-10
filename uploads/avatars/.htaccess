@@ -1,0 +1,6 @@
+# Profile pictures are images only: never run scripts from this folder.
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar
+<FilesMatch "(?i)\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes -ExecCGI

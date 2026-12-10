@@ -1,0 +1,140 @@
+/* legal.css - shared by terms.php and privacy.php */
+
+/* Layout: a sand-colored header, then all the sections inside one white reading card. */
+body {
+    line-height: 1.7;
+}
+
+/* ---------- Page header ---------- */
+.legal-hero {
+    margin: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 820px);
+    justify-content: center;
+    justify-items: start;
+    text-align: left;
+    padding: clamp(44px, 7vw, 80px) 24px;
+    border-radius: var(--r-frame);
+    background: var(--rattan) var(--grain);
+}
+
+.legal-hero .eyebrow {
+    margin-bottom: 6px;
+}
+
+.legal-hero h1 {
+    font-family: PlayfairDisplay, serif;
+    font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+}
+
+.legal-hero p {
+    font-size: 1.02rem;
+    color: var(--drift);
+    margin-top: 14px;
+    max-width: 52ch;
+}
+
+/* ---------- Reading card ---------- */
+.legal-wrap {
+    max-width: 868px;
+    margin: clamp(28px, 4vw, 44px) auto 0;
+    padding: clamp(8px, 2vw, 16px) clamp(22px, 4vw, 44px);
+    border-radius: var(--r-inner);
+    background: var(--shell);
+    box-shadow: var(--lift);
+}
+
+/* One numbered section */
+.legal-box {
+    padding: 26px 0;
+    border-bottom: 1px solid var(--rattan);
+}
+
+.legal-box:last-child {
+    border-bottom: 0;
+}
+
+.legal-box h2 {
+    font-family: PlayfairDisplay, serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 10px;
+}
+
+.legal-box p,
+.legal-box li {
+    font-size: 0.98rem;
+    color: var(--drift);
+    line-height: 1.75;
+    max-width: 68ch;
+}
+
+.legal-box p + ul {
+    margin-top: 10px;
+}
+
+.legal-box a {
+    color: var(--primary-color);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Bullet list with small gold dots */
+.legal-box ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.legal-box li {
+    position: relative;
+    padding-left: 18px;
+}
+
+.legal-box li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
+/* The last section of the terms ("Acceptance") is a dark highlighted box */
+.legal-box.legal-box-dark {
+    margin: 8px calc(-1 * clamp(14px, 3vw, 36px)) clamp(14px, 3vw, 36px);
+    padding: 26px 28px;
+    border: 0;
+    border-radius: 18px;
+    background: var(--ink);
+}
+
+.legal-box.legal-box-dark h2 {
+    color: var(--white);
+}
+
+.legal-box.legal-box-dark p {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 768px) {
+    .legal-hero {
+        margin: 8px;
+        border-radius: 24px;
+    }
+    .legal-wrap {
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+}
